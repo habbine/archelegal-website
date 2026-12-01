@@ -823,24 +823,6 @@ def page_insights(lang, t):
     return body, press_ld(lang)
 
 
-# What happens after a message. Each line restates something the site already says
-# (Services call to action, fees FAQ); no response time is promised.
-NEXT_STEPS = {
-    "en": ("What happens next", [
-        ("1. Describe your matter", "In English, French or Korean, by email or with the form below."),
-        ("2. We reply with a first view", "What your matter involves and what to prepare."),
-        ("3. Fees agreed in advance", "Fixed fees for clearly defined assignments; otherwise hourly or tailored, agreed before work starts.")]),
-    "fr": ("Comment cela se passe", [
-        ("1. Décrivez votre situation", "En français, en anglais ou en coréen, par courriel ou avec le formulaire ci-dessous."),
-        ("2. Nous vous répondons", "Ce que votre dossier implique et ce qu'il faut préparer."),
-        ("3. Des honoraires convenus à l'avance", "Forfait pour les missions clairement définies ; sinon au temps passé ou sur mesure, convenus avant le début de la mission.")]),
-    "ko": ("상담 진행 방식", [
-        ("1. 사안 설명", "한국어, 프랑스어, 영어로 이메일 또는 아래 양식을 통해 보내 주세요."),
-        ("2. 1차 답변", "사안에 필요한 절차와 준비 사항을 안내해 드립니다."),
-        ("3. 사전 보수 합의", "업무 범위가 명확한 사안은 정액 보수, 그 밖에는 시간제 또는 맞춤형 보수를 업무 시작 전에 합의합니다.")]),
-}
-
-
 def page_contact(lang, t):
     c = t["contact"]
     topics = "".join(f"<option>{e(x)}</option>" for x in c["topics"])
@@ -850,10 +832,7 @@ def page_contact(lang, t):
     if C.WHATSAPP_URL:
         msgs += f'<li><a href="{e(C.WHATSAPP_URL)}" rel="noopener">{e(c["whatsapp"])}</a></li>'
     book = f'<p><a class="btn on-dark" href="{e(C.BOOKING_URL)}" rel="noopener">{e(t["cta"])}</a></p>' if C.BOOKING_URL else ""
-    nx = NEXT_STEPS[lang]
-    steps = "".join(f'<li><strong>{e(h)}</strong><span>{e(x)}</span></li>' for h, x in nx[1])
-    return f'''<div class="page-head"><div class="wrap"><h1>{e(c["h1"])}</h1><p class="lede">{e(c["lede"])}</p>
-<h2 class="next-h">{e(nx[0])}</h2><ol class="next-steps">{steps}</ol></div></div>
+    return f'''<div class="page-head"><div class="wrap"><h1>{e(c["h1"])}</h1><p class="lede">{e(c["lede"])}</p></div></div>
 <section style="padding-top:0"><div class="wrap cols c2">
 <div id="form"><h2>{e(c["form_h"])}</h2>
 <form class="contact" data-to="{e(C.EMAIL)}" data-subject="{e(c["subject"])}" data-sep="{" : " if lang == "fr" else ": "}" data-mail="{e(c["mail"])}" data-fallback="{e(c["fallback"])}" data-copy="{e(c["copy"])}" data-copied="{e(c["copied"])}" data-intro="{e(json.dumps([c["f_name"], c["f_position"], c["f_company"]], ensure_ascii=False))}" method="post" action="mailto:{e(C.EMAIL)}" enctype="text/plain">
@@ -862,7 +841,6 @@ def page_contact(lang, t):
 <label class="check"><input type="checkbox" name="consent" required><span>{e(c["f_consent"])}</span></label>
 <button class="btn" type="submit">{e(c["send"])}</button>
 <p class="form-status" role="status" aria-live="polite"></p>
-<p class="lead-in">{e(c["confidential"])}</p>
 </form></div>
 <div><div class="dark" style="border-radius:14px;padding:28px"><h2 style="font-size:1.4rem">{e(c["details_h"])}</h2>
 <ul class="contact-list"><li><span>{e(c["email"])}</span><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li>
