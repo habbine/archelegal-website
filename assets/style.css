@@ -806,3 +806,14 @@ ul.events li .ev-svc:hover{color:var(--gold-d);text-decoration:underline}
   .site-footer li{font-size:14px;overflow-wrap:anywhere}
   .site-footer li:not(:has(a)){padding:4px 0;min-height:24px}
 }
+
+/* Seasonal greetings card (home page, winter 2026–2027) */
+.season{background:var(--green-deep);color:var(--text)}
+.season-grid{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.season-card{display:block;line-height:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.season-card img{width:100%;height:auto}
+.season-text h2{font-family:var(--serif);color:var(--ink);margin:.2em 0 .5em}
+.season-text .kicker{color:var(--gold)}
+.season-text p{color:var(--text)}
+.season-text .btn{margin-top:18px}
+@media (max-width:720px){.season-grid{grid-template-columns:1fr}.season-card{max-width:320px;margin:0 auto}}
