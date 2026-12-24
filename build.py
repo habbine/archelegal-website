@@ -333,6 +333,7 @@ BAR_CRED = {
            "name": "Attorney and Counselor at Law, New York State (New York Bar)",
            "recognizedBy": {"@type": "Organization", "name": "New York State Unified Court System", "url": "https://www.nycourts.gov"}},
 }
+PERSON_SITES = {"hk": ["https://www.kimavocat.com/"]}  # personal sites, linked only in structured data
 BAR_ADMISSIONS = {"jk": ["paris", "ny"], "hk": ["paris", "ny"], "dk": ["ny"]}
 
 
@@ -596,8 +597,9 @@ def page_people(lang, t):
     for person in C.PEOPLE:
         k = person["slug"]; pr = TP2.PROFILES[k]["en"]
         same = [u for u in [person.get("linkedin")] + [u for _, u in person.get("links", [])] if u]
-        people_ld.append({"@type": "Person", "name": person["name"], "jobTitle": t["people"]["roles"][k],
-                          "worksFor": {"@type": "LegalService", "name": C.FIRM_FULL, "url": C.SITE_URL},
+        same += PERSON_SITES.get(k, [])
+        people_ld.append({"@type": "Person", "@id": "https://archelegal.com/team/#" + k, "name": person["name"], "jobTitle": t["people"]["roles"][k],
+                          "worksFor": {"@type": "LegalService", "@id": "https://archelegal.com/#firm", "name": C.FIRM_FULL, "url": C.SITE_URL},
                           "email": "mailto:" + person["email"], "knowsLanguage": [x.split(" (")[0] for x in pr["lang"].split(" · ")],
                           **({"image": C.SITE_URL.rstrip("/") + "/" + person["photo"]} if person.get("photo") else {}),
                           **({"sameAs": same} if same else {}),
