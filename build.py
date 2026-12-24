@@ -325,6 +325,17 @@ def shell(lang, page, t, body, ld=""):
     return head(lang, page, t, ld) + f'\n<body>\n{header(lang, page, t)}\n<main id="main">\n{body}\n</main>\n{footer(lang, page, t)}\n</body>\n</html>\n'
 
 
+BAR_CRED = {
+    "paris": {"@type": "EducationalOccupationalCredential", "credentialCategory": "Bar admission",
+              "name": "Avocat au Barreau de Paris (Paris Bar)",
+              "recognizedBy": {"@type": "Organization", "name": "Ordre des avocats de Paris", "url": "https://www.avocatparis.org"}},
+    "ny": {"@type": "EducationalOccupationalCredential", "credentialCategory": "Bar admission",
+           "name": "Attorney and Counselor at Law, New York State (New York Bar)",
+           "recognizedBy": {"@type": "Organization", "name": "New York State Unified Court System", "url": "https://www.nycourts.gov"}},
+}
+BAR_ADMISSIONS = {"jk": ["paris", "ny"], "hk": ["paris", "ny"], "dk": ["ny"]}
+
+
 def org_ld():
     d = {
         "@context": "https://schema.org", "@type": "LegalService", "name": C.FIRM_FULL,
@@ -589,7 +600,8 @@ def page_people(lang, t):
                           "worksFor": {"@type": "LegalService", "name": C.FIRM_FULL, "url": C.SITE_URL},
                           "email": "mailto:" + person["email"], "knowsLanguage": [x.split(" (")[0] for x in pr["lang"].split(" · ")],
                           **({"image": C.SITE_URL.rstrip("/") + "/" + person["photo"]} if person.get("photo") else {}),
-                          **({"sameAs": same} if same else {})})
+                          **({"sameAs": same} if same else {}),
+                          **({"hasCredential": [BAR_CRED[b] for b in BAR_ADMISSIONS[k]]} if k in BAR_ADMISSIONS else {})})
     ld = {"@context": "https://schema.org", "@graph": people_ld}
     import team_profiles as TP3
     W = WHO[lang]
